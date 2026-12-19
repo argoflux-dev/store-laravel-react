@@ -139,7 +139,7 @@ dbuild-quick: ## Build Docker containers (with cache)
 
 pbuild: ## Build PHP Docker containers (without cache)
 	@echo "$(YELLOW)Building PHP Docker containers (without cache)...$(NC)"
-    docker compose -f $(COMPOSE_FILE) --profile prod build --pull --no-cache store queue
+	docker compose -f $(COMPOSE_FILE) --profile prod build --pull --no-cache store queue
 
 up: ## Start Docker containers
 	@echo "$(YELLOW)Starting Docker containers...$(NC)"
