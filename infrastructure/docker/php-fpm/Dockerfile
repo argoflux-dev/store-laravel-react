@@ -1,7 +1,7 @@
 FROM php:8.4-fpm-alpine
 
 # Build arguments
-ARG ENABLE_XDEBUG=true
+ARG ENABLE_XDEBUG=false
 
 # Set working directory
 WORKDIR /var/www

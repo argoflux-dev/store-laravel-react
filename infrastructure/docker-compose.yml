@@ -5,7 +5,9 @@ services:
       context: ..
       dockerfile: infrastructure/docker/php-fpm/Dockerfile
       args:
-        - ENABLE_XDEBUG=${ENABLE_XDEBUG:-true}
+        - ENABLE_XDEBUG=${ENABLE_XDEBUG:-false}
+        - WWWUID=${WWWUID:?WWWUID is not set}
+        - WWWGID=${WWWGID:?WWWGID is not set}
     container_name: store_app
     restart: unless-stopped
     working_dir: /var/www
@@ -207,6 +209,9 @@ services:
     build:
       context: ..
       dockerfile: infrastructure/docker/php-fpm/Dockerfile
+      args:
+        - WWWUID=${WWWUID:?WWWUID is not set}
+        - WWWGID=${WWWGID:?WWWGID is not set}
     container_name: store_queue
     working_dir: /var/www
     command: php artisan queue:work redis --queue=default,emails --tries=3 --timeout=90

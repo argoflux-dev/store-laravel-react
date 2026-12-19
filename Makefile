@@ -23,6 +23,11 @@ ifneq (,$(wildcard .env))
     export
 endif
 
+# Match container user IDs with the host user
+WWWUID := $(if $(SUDO_UID),$(SUDO_UID),$(shell id -u))
+WWWGID := $(if $(SUDO_GID),$(SUDO_GID),$(shell id -g))
+export WWWUID WWWGID
+
 SHELL := /bin/bash
 
 help: ## Show this help message
@@ -131,6 +136,10 @@ dbuild: ## Build Docker containers
 dbuild-quick: ## Build Docker containers (with cache)
 	@echo "$(YELLOW)Building Docker containers (quick)...$(NC)"
 	docker compose -f $(COMPOSE_FILE) build
+
+pbuild: ## Build PHP Docker containers (without cache)
+	@echo "$(YELLOW)Building PHP Docker containers (without cache)...$(NC)"
+    docker compose -f $(COMPOSE_FILE) --profile prod build --pull --no-cache store queue
 
 up: ## Start Docker containers
 	@echo "$(YELLOW)Starting Docker containers...$(NC)"
